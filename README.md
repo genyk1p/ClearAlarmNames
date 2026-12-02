@@ -4,6 +4,8 @@ The stock alarm clock of Kerbal Space Program 1.12 names its alarms by their kin
 and leaves the notes empty: the list does not say which vessel or what event. This mod names every alarm of a vessel's event
 by the vessel and the event and writes the details into its notes (they are shown in the message when the alarm fires):
 
+Forum thread: https://forum.kerbalspaceprogram.com/topic/232267-112x-clear-alarm-names-010-the-stock-alarm-clock-names-alarms-by-vessel-and-event-details-in-the-notes/
+
 | Alarm | Name | Notes |
 |---|---|---|
 | maneuver | `vessel: maneuver` | vessel, body, Δv, burn time, where the orbit after it leads (into or out of a sphere of influence) or the target |
