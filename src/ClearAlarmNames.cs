@@ -106,7 +106,7 @@ namespace ClearAlarmNames
         {
             if (alarm == null) return false;
             if (!written.TryGetValue(alarm.Id, out var w)) written[alarm.Id] = w = new Written();
-            bool titleOurs = string.IsNullOrEmpty(alarm.title) || alarm.title == alarm.GetDefaultTitle() || w.OwnsTitle(alarm.title);
+            bool titleOurs = string.IsNullOrEmpty(alarm.title) || alarm.title == alarm.GetDefaultTitle() || Describe.StockTitle(alarm) == alarm.title || w.OwnsTitle(alarm.title);
             bool notesOurs = string.IsNullOrEmpty(alarm.description) || w.OwnsNotes(alarm.description);
             if (!titleOurs) w.Title = null;   // the player's: never touched again
             if (!notesOurs) w.Notes = null;
@@ -128,7 +128,7 @@ namespace ClearAlarmNames
             }
             if (notesOurs)
             {
-                if (!Same(alarm.description, text.Notes))
+                if (text.Notes != null && alarm.description != text.Notes)
                     alarm.description = text.Notes;
                 w.WroteNotes(text.Notes);
             }
@@ -136,13 +136,13 @@ namespace ClearAlarmNames
         }
 
         /// <summary>
-        /// The same notes: the stock save writes a line break of the notes as the two characters «\n» and reads them back so (the
-        /// alarm window and its message show them as a break all the same — TextMeshPro parses them): after a save and a load the
-        /// notes this mod wrote come back with «\n» instead of breaks, and are still its own.
+        /// Notes without their line breaks, to know the mod's own ones by. The game's ConfigNode drops a line break from a value: after a
+        /// save and a load notes written with real breaks come back as one line. So the mod writes a break as the two characters «\n»
+        /// (<see cref="Describe"/>; the alarm window and its message show them as a break, TextMeshPro parses them), which go through a
+        /// save; and notes of an older version, glued by one, are still its own and are written again. KSP Community Fixes turns real
+        /// breaks into the two characters at a save by itself (StockAlarmDescPreserveLineBreak).
         /// </summary>
-        static bool Same(string a, string b) => Breaks(a) == Breaks(b);
-
-        static string Breaks(string s) => s?.Replace("\\n", "\n");
+        static string Breaks(string s) => s?.Replace("\\n", "").Replace("\r", "").Replace("\n", "");
 
         public override void OnSave(ConfigNode node)
         {
@@ -259,7 +259,15 @@ namespace ClearAlarmNames
         /// <summary>A body's name for the player, without the grammar mark of its display name («Кербин^N»).</summary>
         static string Body(CelestialBody b) => b == null ? "?" : Localizer.Format("<<1>>", b.displayName);
 
-        static string Lines(params string[] lines) => string.Join("\n", lines.Where(l => !string.IsNullOrEmpty(l)));
+        /// <summary>A break is the two characters «\n», see <see cref="AlarmNamesScenario"/>.Breaks.</summary>
+        static string Lines(params string[] lines) => string.Join("\\n", lines.Where(l => !string.IsNullOrEmpty(l)));
+
+        /// <summary>The name the stock window itself makes of a transfer window alarm, «Kerbin -> Duna» (AlarmTypeTransferWindow.
+        /// OnUIInputPanelDataChanged; such an alarm never has the default name when it is added); null — another kind.</summary>
+        public static string StockTitle(AlarmTypeBase alarm) =>
+            alarm is AlarmTypeTransferWindow t && t.source != null && t.dest != null
+                ? Localizer.Format("#autoLOC_8003565", t.source.GetDisplayName().LocalizeRemoveGender(), t.dest.GetDisplayName().LocalizeRemoveGender())
+                : null;
 
         static AlarmText Maneuver(AlarmTypeManeuver a)
         {

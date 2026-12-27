@@ -5,7 +5,7 @@
     <LangVersion>8.0</LangVersion>
     <AssemblyName>ClearAlarmNames</AssemblyName>
     <RootNamespace>ClearAlarmNames</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>ClearAlarmNames</Product>
     <Description>Stock alarm clock: alarms named by their vessel and event, details in the notes.</Description>
     <Copyright>Copyright (c) 2026 Geny, MIT</Copyright>

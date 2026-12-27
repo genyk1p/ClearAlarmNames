@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-27
+
+- Without KSP Community Fixes the notes became one line without spaces after the first change of the scene, and were not refreshed any more.
+- A transfer window alarm made in the stock window gets its name («Transfer window: Kerbin -> Duna»); it used to keep the stock «Kerbin -> Duna». The
+  stock notes with the dates of the window stay.
+
 ## 0.1.0 — 2026-12-02
 
 First public release.
