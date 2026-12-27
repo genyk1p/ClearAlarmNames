@@ -32,7 +32,7 @@ No other mods are needed.
 
 ## Installation
 
-- **CKAN:** search for "Clear Alarm Names" (once it is indexed).
+- **CKAN:** search for "Clear Alarm Names".
 - **By hand:** download the zip from [Releases](https://github.com/genyk1p/ClearAlarmNames/releases) and copy
   `GameData/ClearAlarmNames` into the game's `GameData` folder.
 
